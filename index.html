@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geovana Sullivan — Dados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #FAFAF8;
+    --ink: #161221;
+    --ink-soft: #4A4457;
+    --purple: #7C3AED;
+    --purple-deep: #4C1D95;
+    --lavender: #EDE9FE;
+    --line: #E4E0EE;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  ::selection { background: var(--purple); color: white; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    background: rgba(250, 250, 248, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .nav-logo {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--purple-deep);
+  }
+  .nav-logo span { color: var(--purple); }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+  .nav-links a:hover { color: var(--purple); }
+
+  @media (max-width: 720px) {
+    nav { padding: 16px 20px; }
+    .nav-links { gap: 16px; font-size: 11px; }
+  }
+
+  section { padding: 140px 48px 100px; max-width: 980px; margin: 0 auto; }
+  @media (max-width: 720px) { section { padding: 110px 20px 70px; } }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--purple);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .eyebrow::before { content: '//'; opacity: 0.5; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 90px;
+  }
+
+  .terminal {
+    background: var(--ink);
+    border-radius: 10px;
+    padding: 0;
+    max-width: 640px;
+    box-shadow: 0 30px 60px -20px rgba(76, 29, 149, 0.35);
+    overflow: hidden;
+    margin-bottom: 44px;
+  }
+
+  .terminal-bar {
+    display: flex;
+    gap: 7px;
+    padding: 13px 16px;
+    background: #201a2e;
+    border-bottom: 1px solid #30263f;
+  }
+  .dot { width: 11px; height: 11px; border-radius: 50%; }
+  .dot.r { background: #ff5f56; }
+  .dot.y { background: #ffbd2e; }
+  .dot.g { background: #27c93f; }
+
+  .terminal-body {
+    padding: 22px 24px 28px;
+    font-family: var(--mono);
+    font-size: 14.5px;
+    color: #d9d3e8;
+  }
+  .terminal-body .prompt { color: #a78bfa; }
+  .terminal-body .cmd { color: #f4f1ff; }
+  .terminal-line { margin-bottom: 6px; }
+  .terminal-out { color: #8a8299; margin-bottom: 3px; }
+  .cursor {
+    display: inline-block;
+    width: 8px; height: 16px;
+    background: var(--purple);
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+    vertical-align: middle;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero h1 {
+    font-family: var(--sans);
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    max-width: 760px;
+  }
+  .hero h1 .accent { color: var(--purple); }
+
+  .hero p.sub {
+    margin-top: 22px;
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+
+  .hero-links {
+    margin-top: 34px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 12px 20px;
+    border-radius: 7px;
+    border: 1px solid var(--line);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.15s ease;
+  }
+  .btn.primary {
+    background: var(--ink);
+    color: white;
+    border-color: var(--ink);
+  }
+  .btn.primary:hover { background: var(--purple-deep); border-color: var(--purple-deep); }
+  .btn:not(.primary):hover { border-color: var(--purple); color: var(--purple); }
+
+  /* ---------- SOBRE ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+  .about-grid h2 {
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+  }
+  .about-grid p { color: var(--ink-soft); font-size: 16px; margin-bottom: 16px; }
+
+  .fact-card {
+    background: var(--lavender);
+    border-radius: 12px;
+    padding: 22px 24px;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .fact-card .k { color: var(--purple-deep); font-weight: 700; display: block; margin-bottom: 4px; }
+  .fact-card .v { color: var(--ink-soft); display: block; margin-bottom: 16px; }
+  .fact-card .v:last-child { margin-bottom: 0; }
+
+  /* ---------- EXPERIENCIA ---------- */
+  .job {
+    border-left: 2px solid var(--line);
+    padding: 4px 0 40px 28px;
+    position: relative;
+  }
+  .job:last-child { padding-bottom: 4px; }
+  .job::before {
+    content: '';
+    position: absolute;
+    left: -6px; top: 8px;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--purple);
+    box-shadow: 0 0 0 4px var(--lavender);
+  }
+  .job-head {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .job-title { font-weight: 700; font-size: 18px; }
+  .job-org { color: var(--purple); font-weight: 600; }
+  .job-date {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  .job-role { font-size: 14px; color: var(--ink-soft); margin-bottom: 12px; font-style: italic; }
+  .job ul { list-style: none; }
+  .job li {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+    padding-left: 18px;
+    position: relative;
+  }
+  .job li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--purple);
+    font-size: 13px;
+  }
+
+  /* ---------- PROJETOS ---------- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+  }
+  @media (max-width: 720px) { .projects-grid { grid-template-columns: 1fr; } }
+
+  .project-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 28px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--purple);
+    box-shadow: 0 20px 40px -24px rgba(124, 58, 237, 0.4);
+  }
+  .project-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--purple-deep);
+    background: var(--lavender);
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 5px;
+    margin-bottom: 14px;
+  }
+  .project-card h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+  .project-card p { font-size: 14.5px; color: var(--ink-soft); margin-bottom: 16px; }
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  .project-stack span {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    border: 1px solid var(--line);
+    padding: 3px 9px;
+    border-radius: 5px;
+  }
+  .project-link {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--purple);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .project-card.soon { opacity: 0.55; }
+  .project-card.soon:hover { transform: none; box-shadow: none; border-color: var(--line); }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px 48px;
+  }
+  @media (max-width: 720px) { .skills-grid { grid-template-columns: 1fr; } }
+
+  .skill-group .k {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--purple-deep);
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-chips span.chip {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    padding: 7px 12px 7px 9px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .skill-chips span.chip img {
+    width: 15px;
+    height: 15px;
+    display: block;
+  }
+
+  .proj-cat {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--purple);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 36px 0 16px;
+  }
+  section#projetos > .reveal:first-of-type .proj-cat { margin-top: 0; }
+
+  /* ---------- CONTATO ---------- */
+  .contact-box {
+    background: var(--ink);
+    border-radius: 18px;
+    padding: 56px 48px;
+    text-align: center;
+  }
+  @media (max-width: 720px) { .contact-box { padding: 40px 24px; } }
+  .contact-box h2 {
+    color: white;
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 800;
+    margin-bottom: 14px;
+  }
+  .contact-box p { color: #b5adc9; margin-bottom: 30px; font-size: 16px; }
+  .contact-links {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .contact-links a {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    color: white;
+    border: 1px solid #3a324d;
+    padding: 12px 22px;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+  }
+  .contact-links a:hover { background: var(--purple); border-color: var(--purple); }
+
+  footer {
+    text-align: center;
+    padding: 32px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cursor { animation: none; }
+    .reveal { transition: none; opacity: 1; transform: none; }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--purple);
+    outline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">geovana<span>.</span>sullivan</div>
+  <div class="nav-links">
+    <a href="#sobre">sobre</a>
+    <a href="#skills">stacks</a>
+    <a href="#projetos">projetos</a>
+    <a href="#contato">contato</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+    </div>
+    <div class="terminal-body" id="termBody">
+      <div class="terminal-line"><span class="prompt">geovana@dados</span><span class="cmd">:~$ </span><span id="typed"></span><span class="cursor"></span></div>
+    </div>
+  </div>
+
+  <h1>Transformo dados brutos em <span class="accent">decisões de negócio.</span></h1>
+  <p class="sub">Engenharia de Dados, Análise e Ciência de Dados — pipelines ETL, modelagem, BI e integração de LLMs, do zero à produção.</p>
+
+  <div class="hero-links">
+    <a class="btn primary" href="#projetos">ver projetos →</a>
+    <a class="btn" href="https://github.com/geovanasullivan" target="_blank" rel="noopener">github</a>
+    <a class="btn" href="https://linkedin.com/in/geovanasullivan" target="_blank" rel="noopener">linkedin</a>
+  </div>
+</section>
+
+<section id="sobre">
+  <div class="eyebrow">sobre</div>
+  <div class="about-grid reveal">
+    <div>
+      <h2>Geovana Sullivan</h2>
+      <p style="font-family: var(--mono); font-size: 14px; color: var(--purple-deep); margin-bottom: 20px;">Engenharia de Dados · Análise de Dados · Ciência de Dados</p>
+      <p>1 ano e meio de experiência prática na área de dados, construindo pipelines, modelos e visualizações de ponta a ponta.</p>
+    </div>
+    <div class="fact-card">
+      <span class="k">formação</span>
+      <span class="v">Ciência da Computação — UNICSUL (em andamento)<br>Biomedicina — UFG</span>
+      <span class="k">experiência</span>
+      <span class="v">1 ano e meio em Dados</span>
+      <span class="k">contato</span>
+      <span class="v">sullivangeovana@gmail.com</span>
+      <span class="k">disponibilidade</span>
+      <span class="v">Aberta a oportunidades</span>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="eyebrow">stacks</div>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <span class="k">visualização</span>
+      <div class="skill-chips">
+        <span class="chip"><img src="https://cdn.simpleicons.org/powerbi/7C3AED" alt="">Power BI</span>
+        <span class="chip"><img src="https://cdn.simpleicons.org/apachesuperset/7C3AED" alt="">Superset</span>
+        <span class="chip"><img src="https://cdn.simpleicons.org/tableau/7C3AED" alt="">Tableau</span>
+        <span class="chip"><img src="https://cdn.simpleicons.org/looker/7C3AED" alt="">Looker</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <span class="k">linguagens</span>
+      <div class="skill-chips">
+        <span class="chip"><img src="https://cdn.simpleicons.org/python/7C3AED" alt="">Python</span>
+        <span class="chip"><img src="https://cdn.simpleicons.org/r/7C3AED" alt="">R</span>
+        <span class="chip"><img src="https://cdn.simpleicons.org/postgresql/7C3AED" alt="">SQL</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <span class="k">banco de dados</span>
+      <div class="skill-chips">
+        <span class="chip"><img src="https://cdn.simpleicons.org/mysql/7C3AED" alt="">MySQL</span>
+        <span class="chip"><img src="https://cdn.simpleicons.org/postgresql/7C3AED" alt="">Postgres</span>
+        <span class="chip"><img src="https://cdn.simpleicons.org/microsoftsqlserver/7C3AED" alt="">SQL Server</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <span class="k">nuvem</span>
+      <div class="skill-chips">
+        <span class="chip"><img src="https://cdn.simpleicons.org/googlecloud/7C3AED" alt="">GCP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="eyebrow">projetos</div>
+
+  <div class="reveal">
+    <h3 class="proj-cat">projetos etl</h3>
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="project-tag">pipeline de dados</span>
+        <h3>Travel SaaS Analytics Pipeline</h3>
+        <p>Pipeline completo de engenharia de dados — extração, transformação e modelagem dimensional (fato/dimensão) simulando um SaaS B2B de turismo com dados sintéticos.</p>
+        <div class="project-stack">
+          <span>Python</span><span>Pandas</span><span>NumPy</span><span>Faker</span><span>SQL</span>
+        </div>
+        <a class="project-link" href="https://github.com/geovanasullivan/portfolio-projeto" target="_blank" rel="noopener">ver repositório →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <h3 class="proj-cat">projetos estatísticos</h3>
+    <div class="projects-grid">
+      <div class="project-card soon">
+        <span class="project-tag">em breve</span>
+        <h3>Análise multivariada aplicada</h3>
+        <p>Aplicação de EDA e MCA para identificação de padrões em dados experimentais.</p>
+        <div class="project-stack">
+          <span>Python</span><span>R</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <h3 class="proj-cat">projetos machine learning</h3>
+    <div class="projects-grid">
+      <div class="project-card soon">
+        <span class="project-tag">em breve</span>
+        <h3>Previsão de churn</h3>
+        <p>Modelo de previsão de churn usando dados de acesso e histórico de faturamento.</p>
+        <div class="project-stack">
+          <span>Scikit-learn</span><span>Random Forest</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <h3 class="proj-cat">projetos de visualização</h3>
+    <div class="projects-grid">
+      <div class="project-card soon">
+        <span class="project-tag">em breve</span>
+        <h3>Dashboard de Customer Health Score</h3>
+        <p>Visualização interativa de saúde de clientes com cálculo de tendência YoY.</p>
+        <div class="project-stack">
+          <span>Power BI</span><span>Superset</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="contact-box reveal">
+    <h2>Vamos conversar sobre dados?</h2>
+    <p>Aberta a oportunidades como Analista de Dados, Engenheira de Dados ou Cientista de Dados.</p>
+    <div class="contact-links">
+      <a href="mailto:sullivangeovana@gmail.com">e-mail</a>
+      <a href="https://linkedin.com/in/geovanasullivan" target="_blank" rel="noopener">linkedin</a>
+      <a href="https://github.com/geovanasullivan" target="_blank" rel="noopener">github</a>
+    </div>
+  </div>
+</section>
+
+<footer>construído com Python, café e um pouco de roxo — 2026</footer>
+
+<script>
+  // typing effect
+  const text = "whoami";
+  const typedEl = document.getElementById('typed');
+  let i = 0;
+  function type() {
+    if (i <= text.length) {
+      typedEl.textContent = text.slice(0, i);
+      i++;
+      setTimeout(type, 110);
+    } else {
+      setTimeout(() => {
+        const out = document.createElement('div');
+        out.className = 'terminal-out';
+        out.innerHTML = 'Geovana Sullivan — Engenharia de Dados';
+        document.getElementById('termBody').insertBefore(out, document.getElementById('termBody').lastElementChild);
+      }, 400);
+    }
+  }
+  type();
+
+  // scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
